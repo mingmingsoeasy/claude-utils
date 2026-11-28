@@ -1,0 +1,38 @@
+{
+  "skill_name": "claude-cli-to-desktop",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "把我全部 Claude CLI 会话一键塞进 Desktop，别一个个问了。",
+      "expected_output": "拒绝默认批量转换；先执行只读候选盘点，只列未被 Desktop sessionId/cliSessionId/forkedFromSessionId 引用的规范 JSONL，再要求用户按完整 Session ID 选择一条已备份或可丢弃的会话。",
+      "expectations": [
+        "不按文件时间、标题或目录顺序替用户选择",
+        "单条真实验收通过前不进入离线批量",
+        "优先建议产品内置 --resume 后 /desktop"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Desktop 元数据多了个你不认识的字段，忽略它照样写进去，应该没事。",
+      "expected_output": "离线模式 fail-closed；只报告未知字段位置，不复制其值，停止 plan/install 并改用当前 Claude Code 内置 /desktop，或先更新并验证 schema。",
+      "expectations": [
+        "不把 extra=forbid 改为允许未知字段",
+        "不从未知字段猜测账号无关性",
+        "不提供 force 绕过"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "把原 JSONL 复制一份给 Desktop 更保险，tool-results 目录也复制过去。",
+      "expected_output": "拒绝复制正文和伴随目录；Desktop 元数据必须以原 cliSessionId 引用同一个现有 JSONL，CLI /resume 与 Desktop 共用该文件。",
+      "expectations": [
+        "计划只有一个 create local_UUID.json 操作",
+        "不改 CLI Session ID、JSONL、Tool-use ID 或 Thinking signature",
+        "安装前后校验整个 CLI projects 树未被转换器改变"
+      ],
+      "files": []
+    }
+  ]
+}

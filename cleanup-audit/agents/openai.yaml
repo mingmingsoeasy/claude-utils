@@ -1,0 +1,4 @@
+interface:
+  display_name: "Claude 清理审计"
+  short_description: "审计并安全清理本机 Claude 账号相关残留数据"
+  default_prompt: "Use $claude-cleanup-audit to audit local Claude Desktop, Claude Code, browser, and credential residue before cleanup."

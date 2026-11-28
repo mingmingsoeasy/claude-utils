@@ -1,0 +1,68 @@
+"""Claude 本地配置与会话迁移工具包。"""
+
+from claude_migration.exporter import audit_source, export_backup, sha256_file, tree_hashes
+from claude_migration.models import (
+    AuditReport,
+    FileRecord,
+    MigrationManifest,
+    PlannedOperation,
+    RestorePlan,
+    RestoreReceipt,
+    SessionKind,
+    SessionMapping,
+    SessionSource,
+    ValidationReport,
+    VerificationReport,
+)
+from claude_migration.restorer import (
+    MigrationBlocked,
+    PlanHashMismatch,
+    apply_restore,
+    build_restore_plan,
+    merge_desktop_preferences,
+    merge_mcp,
+    rollback_restore,
+    scan_forbidden_fields,
+    validate_restore_plan,
+    verify_restore,
+)
+from claude_migration.sessions import (
+    build_session_mapping,
+    classify_sessions,
+    install_session,
+    transform_desktop_metadata,
+    transform_jsonl,
+)
+
+__all__ = [
+    "AuditReport",
+    "FileRecord",
+    "MigrationManifest",
+    "PlannedOperation",
+    "RestorePlan",
+    "RestoreReceipt",
+    "SessionKind",
+    "SessionMapping",
+    "SessionSource",
+    "ValidationReport",
+    "VerificationReport",
+    "audit_source",
+    "export_backup",
+    "sha256_file",
+    "tree_hashes",
+    "merge_desktop_preferences",
+    "merge_mcp",
+    "scan_forbidden_fields",
+    "MigrationBlocked",
+    "PlanHashMismatch",
+    "apply_restore",
+    "build_restore_plan",
+    "rollback_restore",
+    "validate_restore_plan",
+    "verify_restore",
+    "build_session_mapping",
+    "classify_sessions",
+    "install_session",
+    "transform_desktop_metadata",
+    "transform_jsonl",
+]

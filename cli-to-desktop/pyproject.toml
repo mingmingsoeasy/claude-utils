@@ -1,0 +1,32 @@
+[project]
+name = "claude-utils-cli-to-desktop"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "claude-utils-account-migration",
+    "pydantic>=2.11,<3",
+]
+
+[project.scripts]
+claude-cli-to-desktop = "claude_cli_to_desktop.cli:main"
+
+[dependency-groups]
+dev = ["mypy>=1.17,<2", "pytest>=8.4,<9"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/claude_cli_to_desktop"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+packages = ["claude_cli_to_desktop"]
+
+[tool.uv.sources]
+claude-utils-account-migration = { path = "../account-migration", editable = true }
